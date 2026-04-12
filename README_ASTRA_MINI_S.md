@@ -2,31 +2,27 @@
 
 仓库首页说明见 `README.md`，本文档保留完整环境准备、启动流程、验证方法和排障记录。
 
-这是一个可独立使用的 Astra Mini S ROS 2 工作区仓库，包含驱动源码、启动脚本、依赖说明和基础验证脚本，目标是让这套环境可以在新机器上复现并直接运行。
+## 1. 项目概况
 
-当前公开仓库目录默认按下面路径举例：`/home/koji/桌面/astra-mini-s-ros2`。
+- 工作区路径示例：`/home/koji/桌面/astra-mini-s-ros2`
+- ROS 版本：`ROS 2 Humble`
+- 当前可用驱动：`src/astra_camera`
+- 消息包：`src/astra_camera_msgs`
+- 当前稳定方案：旧版 `astra_camera`
+- 当前未采用方案：`orbbec_camera`
 
-## 0. 依赖说明入口
+这个仓库已经验证可在本机跑通 Astra Mini S。当前稳定显示方案是深度图 + IR 图 + 点云，推荐点云 topic 为 `/camera/depth/points`。
 
-这个工作区的依赖说明分成两部分：
+## 2. 依赖说明
+
+依赖分成两部分：
 
 - Python 依赖：`requirements.txt`
 - 系统/ROS/构建依赖：`requirements-system.md`
 
 如果你是在新机器上完整复现环境，请同时参考这两份文件，不要只看 `requirements.txt`。
 
-## 1. 工作区说明
-
-- 工作区路径：`/home/koji/桌面/astra-mini-s-ros2`
-- ROS 版本：`ROS 2 Humble`
-- 当前可用驱动：`src/astra_camera`
-- 消息包：`src/astra_camera_msgs`
-- 当前确认可用的方案：旧版 `astra_camera`
-- 当前未采用的方案：`orbbec_camera`
-
-说明：这个工作区最终跑通时使用的是旧版 `astra_camera` 包，而不是新版 `orbbec_camera`。在这台机器上，新版方案没有成功把设备拉起。
-
-## 2. 已验证可用的数据
+## 3. 已验证可用的数据
 
 已经验证过以下 topic 可以正常发布：
 
@@ -39,7 +35,7 @@
 
 其中当前最稳定、最适合直接在 RViz 里看的点云 topic 是：`/camera/depth/points`
 
-## 3. 目录中的关键文件
+## 4. 目录中的关键文件
 
 - `start_astra_camera.sh`：启动相机节点和点云节点
 - `start_astra_rviz.sh`：使用现成 RViz 配置打开可视化
@@ -48,7 +44,7 @@
 - `src/astra_camera/params/astra_mini_params.yaml`：Astra Mini S 的参数模板
 - `src/astra_camera/rviz/pointcloud.rviz`：已验证可用的 RViz 配置
 
-## 4. 环境要求
+## 5. 环境要求
 
 ### 4.1 系统环境
 
@@ -95,7 +91,7 @@
 
 注意：`requirements.txt` 只包含 Python 辅助脚本依赖，不包含 apt、rosdep、ROS 包和系统库依赖。完整环境要求请同时查看 `requirements-system.md`。
 
-## 5. 建议安装方式
+## 6. 建议安装方式
 
 如果是全新机器，建议按下面顺序准备环境。
 
@@ -148,7 +144,7 @@ colcon build --symlink-install
 source install/setup.bash
 ```
 
-## 6. 启动方式
+## 7. 启动方式
 
 ### 6.1 只启动相机
 
@@ -194,7 +190,7 @@ cd /home/koji/桌面/astra-mini-s-ros2
 ./start_astra_all.sh
 ```
 
-## 7. 如何确认已经跑通
+## 8. 如何确认已经跑通
 
 ### 7.1 查看 topic
 
@@ -237,7 +233,7 @@ python3 probe_pointcloud.py
 
 这说明深度数据和点云数据都真正出来了，不只是 topic 名字存在。
 
-## 8. RViz 使用说明
+## 9. RViz 使用说明
 
 当前已验证可用的 RViz 配置文件是：
 
@@ -255,7 +251,7 @@ python3 probe_pointcloud.py
 - 如果强行把点云显示方式切到不匹配的 RGB 格式，RViz 里可能会看不到点云
 - 当前最稳妥的选择就是直接加载已有 RViz 配置文件
 
-## 9. 为什么不用默认 launch 文件
+## 10. 为什么不用默认 launch 文件
 
 仓库里原本有：
 
@@ -271,7 +267,7 @@ python3 probe_pointcloud.py
 
 这套方式在当前机器上更稳定，也就是现在实际跑通的方案。
 
-## 10. 常见问题
+## 11. 常见问题
 
 ### 10.1 插拔 USB 后设备没起来
 
@@ -310,7 +306,7 @@ python3 probe_pointcloud.py
 
 如果后面要重新启用彩色流，可以再单独调整参数验证。
 
-## 11. 快速复现流程
+## 12. 快速复现流程
 
 如果环境已经装好，最短路径如下：
 
@@ -337,7 +333,7 @@ source install/setup.bash
 python3 probe_pointcloud.py
 ```
 
-## 12. 当前结论
+## 13. 当前结论
 
 - Astra Mini S 已经在这个工作区跑通
 - 当前稳定方案基于旧版 `astra_camera`
