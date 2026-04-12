@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
-SCRIPT_DIR="/home/koji/桌面/astra_ws"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 cleanup() {
   if [ -n "${RVIZ_PID:-}" ] && kill -0 "${RVIZ_PID}" 2>/dev/null; then
