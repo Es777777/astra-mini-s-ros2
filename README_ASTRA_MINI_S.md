@@ -1,6 +1,8 @@
 # 奥比中光 Astra Mini S 在 ROS 2 Humble 下跑通说明
 
-本文档记录当前目录 `/home/koji/桌面/astra_ws` 中双目/深度相机工作区的可复现使用方式，目标是快速把奥比中光 Astra Mini S 在本机重新跑起来，并确认深度图、点云和 RViz 显示正常。
+这是一个可独立使用的 Astra Mini S ROS 2 工作区仓库，包含驱动源码、启动脚本、依赖说明和基础验证脚本，目标是让这套环境可以在新机器上复现并直接运行。
+
+当前公开仓库目录默认按下面路径举例：`/home/koji/桌面/astra-mini-s-ros2`。
 
 ## 0. 依赖说明入口
 
@@ -13,7 +15,7 @@
 
 ## 1. 工作区说明
 
-- 工作区路径：`/home/koji/桌面/astra_ws`
+- 工作区路径：`/home/koji/桌面/astra-mini-s-ros2`
 - ROS 版本：`ROS 2 Humble`
 - 当前可用驱动：`src/astra_camera`
 - 消息包：`src/astra_camera_msgs`
@@ -111,7 +113,7 @@ rviz2 --help
 进入工作区后安装依赖：
 
 ```bash
-cd /home/koji/桌面/astra_ws
+cd /home/koji/桌面/astra-mini-s-ros2
 source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 ```
@@ -138,7 +140,7 @@ sudo apt install -y \
 ### 5.3 构建工作区
 
 ```bash
-cd /home/koji/桌面/astra_ws
+cd /home/koji/桌面/astra-mini-s-ros2
 source /opt/ros/humble/setup.bash
 colcon build --symlink-install
 source install/setup.bash
@@ -149,7 +151,7 @@ source install/setup.bash
 ### 6.1 只启动相机
 
 ```bash
-cd /home/koji/桌面/astra_ws
+cd /home/koji/桌面/astra-mini-s-ros2
 ./start_astra_camera.sh
 ```
 
@@ -179,14 +181,14 @@ cd /home/koji/桌面/astra_ws
 打开第二个终端后执行：
 
 ```bash
-cd /home/koji/桌面/astra_ws
+cd /home/koji/桌面/astra-mini-s-ros2
 ./start_astra_rviz.sh
 ```
 
 ### 6.3 一次性全部启动
 
 ```bash
-cd /home/koji/桌面/astra_ws
+cd /home/koji/桌面/astra-mini-s-ros2
 ./start_astra_all.sh
 ```
 
@@ -196,7 +198,7 @@ cd /home/koji/桌面/astra_ws
 
 ```bash
 source /opt/ros/humble/setup.bash
-source /home/koji/桌面/astra_ws/install/setup.bash
+source /home/koji/桌面/astra-mini-s-ros2/install/setup.bash
 ros2 topic list | grep camera
 ```
 
@@ -218,7 +220,7 @@ ros2 topic hz /camera/depth/points
 在相机启动后，另开终端执行：
 
 ```bash
-cd /home/koji/桌面/astra_ws
+cd /home/koji/桌面/astra-mini-s-ros2
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 python3 probe_pointcloud.py
@@ -311,7 +313,7 @@ python3 probe_pointcloud.py
 如果环境已经装好，最短路径如下：
 
 ```bash
-cd /home/koji/桌面/astra_ws
+cd /home/koji/桌面/astra-mini-s-ros2
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 ./start_astra_camera.sh
@@ -320,14 +322,14 @@ source install/setup.bash
 第二个终端：
 
 ```bash
-cd /home/koji/桌面/astra_ws
+cd /home/koji/桌面/astra-mini-s-ros2
 ./start_astra_rviz.sh
 ```
 
 第三个终端可选验证：
 
 ```bash
-cd /home/koji/桌面/astra_ws
+cd /home/koji/桌面/astra-mini-s-ros2
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 python3 probe_pointcloud.py
