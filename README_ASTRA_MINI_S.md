@@ -111,7 +111,7 @@ rviz2 --help
 进入工作区后安装依赖：
 
 ```bash
-cd /home/koji/桌面/astra-mini-s-ros2
+cd /home/koji/桌面/astra_ws
 source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 ```
@@ -138,7 +138,7 @@ sudo apt install -y \
 ### 5.3 构建工作区
 
 ```bash
-cd /home/koji/桌面/astra-mini-s-ros2
+cd /home/koji/桌面/astra_ws
 source /opt/ros/humble/setup.bash
 colcon build --symlink-install
 source install/setup.bash
@@ -149,7 +149,7 @@ source install/setup.bash
 ### 6.1 只启动相机
 
 ```bash
-cd /home/koji/桌面/astra-mini-s-ros2
+cd /home/koji/桌面/astra_ws
 ./start_astra_camera.sh
 ```
 
@@ -161,7 +161,7 @@ cd /home/koji/桌面/astra-mini-s-ros2
 
 当前脚本中实际启用的主要参数是：
 
-- `enable_color:=false`
+- `enable_color:=true`
 - `enable_ir:=true`
 - `enable_depth:=true`
 - `depth_width:=640`
@@ -172,21 +172,21 @@ cd /home/koji/桌面/astra-mini-s-ros2
 - `ir_fps:=30`
 - `publish_tf:=true`
 
-也就是说，当前主要是以 IR + 深度 + 点云为主来跑通设备。
+也就是说，当前会同时启用 RGB、IR、深度和点云；其中最稳定、最推荐直接观察的仍然是点云。
 
 ### 6.2 启动 RViz
 
 打开第二个终端后执行：
 
 ```bash
-cd /home/koji/桌面/astra-mini-s-ros2
+cd /home/koji/桌面/astra_ws
 ./start_astra_rviz.sh
 ```
 
 ### 6.3 一次性全部启动
 
 ```bash
-cd /home/koji/桌面/astra-mini-s-ros2
+cd /home/koji/桌面/astra_ws
 ./start_astra_all.sh
 ```
 
@@ -196,7 +196,7 @@ cd /home/koji/桌面/astra-mini-s-ros2
 
 ```bash
 source /opt/ros/humble/setup.bash
-source /home/koji/桌面/astra-mini-s-ros2/install/setup.bash
+source /home/koji/桌面/astra_ws/install/setup.bash
 ros2 topic list | grep camera
 ```
 
@@ -218,7 +218,7 @@ ros2 topic hz /camera/depth/points
 在相机启动后，另开终端执行：
 
 ```bash
-cd /home/koji/桌面/astra-mini-s-ros2
+cd /home/koji/桌面/astra_ws
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 python3 probe_pointcloud.py
@@ -233,7 +233,7 @@ python3 probe_pointcloud.py
 
 这说明深度数据和点云数据都真正出来了，不只是 topic 名字存在。
 
-## 9. RViz 使用说明
+## 8. RViz 使用说明
 
 当前已验证可用的 RViz 配置文件是：
 
@@ -251,7 +251,7 @@ python3 probe_pointcloud.py
 - 如果强行把点云显示方式切到不匹配的 RGB 格式，RViz 里可能会看不到点云
 - 当前最稳妥的选择就是直接加载已有 RViz 配置文件
 
-## 10. 为什么不用默认 launch 文件
+## 9. 为什么不用默认 launch 文件
 
 仓库里原本有：
 
@@ -267,7 +267,7 @@ python3 probe_pointcloud.py
 
 这套方式在当前机器上更稳定，也就是现在实际跑通的方案。
 
-## 11. 常见问题
+## 10. 常见问题
 
 ### 10.1 插拔 USB 后设备没起来
 
@@ -296,22 +296,35 @@ python3 probe_pointcloud.py
 
 如果你直接用 `astra_mini.launch.py` 后出现这个问题，改用本文档里的脚本启动方式。
 
-### 10.4 彩色图像不是当前主路径
+### 10.4 彩色图像显示
 
-当前启动脚本里 `enable_color:=false`，所以这套已验证方案并不是以 RGB 图像为主要目标，而是优先保证：
+当前启动脚本已启用 `enable_color:=true`，`./start_astra_all.sh` 打开后，RViz 会同时尝试显示：
+
+- IR 图
+- 深度图
+- 彩图
+- 点云
+
+如果彩图窗口没有画面，优先检查 `/camera/color/image_raw` 是否在发布，以及 USB 带宽和供电是否稳定。
+
+这套方案仍然是以稳定显示点云为主，同时补充 RViz 中的 RGB 图像显示。
+
+如果后面要关闭彩色流，也可以再把参数切回：
+
+- `enable_color:=false`
+
+关闭后会优先保证：
 
 - 深度图
 - IR 图
 - 点云
 
-如果后面要重新启用彩色流，可以再单独调整参数验证。
-
-## 12. 快速复现流程
+## 11. 快速复现流程
 
 如果环境已经装好，最短路径如下：
 
 ```bash
-cd /home/koji/桌面/astra-mini-s-ros2
+cd /home/koji/桌面/astra_ws
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 ./start_astra_camera.sh
@@ -320,20 +333,20 @@ source install/setup.bash
 第二个终端：
 
 ```bash
-cd /home/koji/桌面/astra-mini-s-ros2
+cd /home/koji/桌面/astra_ws
 ./start_astra_rviz.sh
 ```
 
 第三个终端可选验证：
 
 ```bash
-cd /home/koji/桌面/astra-mini-s-ros2
+cd /home/koji/桌面/astra_ws
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 python3 probe_pointcloud.py
 ```
 
-## 13. 当前结论
+## 12. 当前结论
 
 - Astra Mini S 已经在这个工作区跑通
 - 当前稳定方案基于旧版 `astra_camera`

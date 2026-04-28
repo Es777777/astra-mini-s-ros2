@@ -26,7 +26,7 @@ ros2 component standalone astra_camera astra_camera::OBCameraNodeFactory \
   -p color_width:=640 \
   -p color_height:=480 \
   -p color_fps:=30 \
-  -p enable_color:=false \
+  -p enable_color:=true \
   -p ir_width:=640 \
   -p ir_height:=480 \
   -p ir_fps:=30 \
