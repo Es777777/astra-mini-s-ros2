@@ -1,0 +1,15 @@
+# Python requirements for helper scripts in this workspace.
+#
+# This file is NOT the full environment manifest.
+# It only lists Python-side dependencies used directly by helper scripts.
+#
+# Full setup also requires:
+# - ROS/apt/system dependencies in `requirements-system.md`
+# - ROS packages installed via `rosdep install --from-paths src --ignore-src -r -y`
+#
+# In short:
+# - `requirements.txt` -> Python helper dependencies only
+# - `requirements-system.md` -> system, ROS, build dependencies
+
+rclpy
+sensor_msgs
